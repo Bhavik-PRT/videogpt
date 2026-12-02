@@ -1,0 +1,29 @@
+name: VideoGPT homepage tests
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 13 * * *'
+jobs:
+  homepage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VIDEOGPT_TRY_FREE_URL: ${{ vars.VIDEOGPT_TRY_FREE_URL }}
+      VIDEOGPT_AMBASSADOR_URL: ${{ vars.VIDEOGPT_AMBASSADOR_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - name: Upload test report and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: videogpt-homepage-report
+          path: |
+            playwright-report/
+            test-results/
+            VideoGPT-Homepage-Run.xlsx

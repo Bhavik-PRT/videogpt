@@ -1,0 +1,12 @@
+{
+  "name": "videogpt",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.51.1",
+    "exceljs": "4.4.0"
+  }
+}
